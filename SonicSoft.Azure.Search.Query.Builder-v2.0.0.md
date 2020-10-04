@@ -107,62 +107,68 @@ var actualQuery = _queryBuilder.BuildQuery(null, new SearchQueryParameters(searc
 ```
 - Example 2
 ```c#
- var searchOptions = new List<SearchQueryParameter>
- {
-    new SearchQueryParameter()
-    {
-		Parent = TestAzureSearchProperties.Rooms,
-		Name = TestAzureSearchProperties.Rooms,
-		Value = "",
-		ODataOperator = ODataOperators.Any,
-		SubQueryParameterQueryOperators = QueryOperators.And,
-		SubQueryParameters = new List<SearchSubQueryParameter>
-		{
-			new SearchSubQueryParameter
-			{
-				AdditionalFilterParent = TestAzureSearchProperties.Rooms,
-				AdditionalFilterName = TestAzureSearchProperties.RoomType,
-				Value = "Standard Room",
-				ODataOperator = ODataOperators.Ne
-			},
-			new SearchSubQueryParameter
-			{
-				AdditionalFilterParent = TestAzureSearchProperties.Rooms,
-				AdditionalFilterName = TestAzureSearchProperties.RoomBaseRate,
-				Value = 100,
-				ODataOperator = ODataOperators.Ge
-			},
-			new SearchSubQueryParameter
-			{
-				AdditionalFilterParent = TestAzureSearchProperties.Rooms,
-				AdditionalFilterName = TestAzureSearchProperties.Tags,
-				Value = "jacuzzi tub|bathroom shower",
-				ODataOperator = ODataOperators.SearchIn
-			}
-		}
-	},
-	new SearchQueryParameter()
-	{
-		Parent = TestAzureSearchProperties.Tags,
-		Name = TestAzureSearchProperties.Tags,
-		Value = "view|laundry service",
-		ODataOperator = ODataOperators.SearchIn
-	}
-};
+  var roomsAndTagFilters = new List<SearchQueryParameter>
+            {
+                new SearchQueryParameter()
+                {
+                    Parent = AzureSearchProperties.Rooms,
+                    Name = AzureSearchProperties.Rooms,
+                    Value = "",
+                    Type = DataType.String,
+                    ODataOperator = ODataOperators.Any,
+                    SubQueryParameterQueryCondition = QueryConditions.And,
+                    SubQueryParameters = new List<SearchSubQueryParameter>
+                    {
+                        new SearchSubQueryParameter
+                        {
+                            AdditionalFilterParent = AzureSearchProperties.Rooms,
+                            AdditionalFilterName = AzureSearchProperties.RoomType,
+                            Value = "Standard Room",
+                            Type = DataType.String,
+                            ODataOperator = ODataOperators.Ne
+                        },
+                        new SearchSubQueryParameter
+                        {
+                            AdditionalFilterParent = AzureSearchProperties.Rooms,
+                            AdditionalFilterName = AzureSearchProperties.RoomBaseRate,
+                            Value = 100,
+                            Type = DataType.Number,
+                            ODataOperator = ODataOperators.Ge
+                        },
+                        new SearchSubQueryParameter
+                        {
+                            AdditionalFilterParent = AzureSearchProperties.Rooms,
+                            AdditionalFilterName = AzureSearchProperties.Tags,
+                            Value = "jacuzzi tub|bathroom shower",
+                            Type = DataType.String,
+                            ODataOperator = ODataOperators.SearchIn
+                        }
+                    }
+                },
+                new SearchQueryParameter()
+                {
+                    Parent = AzureSearchProperties.Tags,
+                    Name = AzureSearchProperties.Tags,
+                    Value = "view|laundry service",
+                    Type = DataType.String,
+                    ODataOperator = ODataOperators.SearchIn
+                }
+            };
 
-var countryQuery = new SearchQueryParameters(new List<SearchQueryParameter>
-{
-	new SearchQueryParameter
-	{
-		Parent = TestAzureSearchProperties.Country,
-		Name = TestAzureSearchProperties.Country,
-		Value = "USA",
-		ODataOperator = ODataOperators.Eq
-	}
-});
+ var countryQueryParameter = new SearchQueryParameters(new List<SearchQueryParameter>
+            {
+                new SearchQueryParameter
+                {
+                    Parent = AzureSearchProperties.Country,
+                    Name = AzureSearchProperties.Country,
+                    Value = "USA",
+                    Type = DataType.String,
+                    ODataOperator = ODataOperators.Eq
+                }
+            });
 
-var actualQuery =
-	_queryBuilder.BuildQuery(QueryOperators.Or, new SearchQueryParameters(searchOptions, QueryOperators.And), countryQuery);
+ var azureSearchQuery =
+                searchQueryBuilder.BuildQuery(QueryConditions.Or, roomsAndTagQueryParameter, countryQueryParameter);
 ```
 - Example 2 result
 ```bash
