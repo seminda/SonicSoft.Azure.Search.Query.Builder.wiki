@@ -11,3 +11,7 @@ Logical expressions that combine other Boolean expressions using the operators a
 Comparison expressions, which compare fields or range variables to constant values using the operators eq, ne, gt, lt, ge, and le. -The Boolean literals true and false.
 search.in, which compares a field or range variable with each value in a list of values.
 Learn more about filters: OData $filter syntax in Azure Cognitive Search
+
+
+Version 1.0.3 Documentation
+
