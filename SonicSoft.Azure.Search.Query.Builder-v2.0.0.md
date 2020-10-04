@@ -47,7 +47,7 @@ public class AzureSearchProperties : IAzureSearchProperties
 }
 ```
 #### Step 2
-- Create or dependency inject **SearchQueryBuilder** object
+- Create **SearchQueryBuilder** object
 - Example
 ```c#
  var searchConfig = new SearchConfiguration("yyyy-MM-dd", "|");
@@ -82,12 +82,12 @@ public class AzureSearchProperties : IAzureSearchProperties
             };
 ```
 #### Step 6
-- Finally Create or dependency inject you search builder
+- Finally Create you search builder
 - Example
 ```c#
 var _queryBuilder = new SearchQueryBuilder(queryBuilders);
 ```
-#### Step 6
+## Sample code
 - Create your **SearchQueryParameters** and  Build your query using query builder
 - Example 1
 ```c#
