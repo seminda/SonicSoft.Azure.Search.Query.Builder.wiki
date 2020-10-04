@@ -2,7 +2,10 @@
 ```bash
 dotnet add package SonicSoft.Azure.Search.Query.Builder --version 2.0.0
 ```
-## Usage 
+## Usage with dependency injection
+Available Soon
+
+## Usage without dependency injection
 
 #### Step 1
 - Create your azure search index property list by inheriting **IAzureSearchProperties** interface
