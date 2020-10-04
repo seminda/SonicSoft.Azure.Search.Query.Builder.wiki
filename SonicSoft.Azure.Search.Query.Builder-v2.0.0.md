@@ -1,0 +1,1 @@
+SonicSoft.Azure.Search.Query.Builder v2.0.0
