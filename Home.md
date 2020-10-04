@@ -28,6 +28,6 @@ Rooms/any(x: x/Type ne 'Standard Room' and x/BaseRate ge 100 and search.in(x/Tag
 ((Rooms/any(x: x/Type ne 'Standard Room' and x/BaseRate ge 100 and search.in(x/Tags, 'jacuzzi tub|bathroom shower','|')) and search.in(Tags, 'view|laundry service', '|')) or Address/Country eq 'USA')
 ```
 
-Documentation
+## Documentations
 [Version 1.0.3 Documentation](https://github.com/seminda/SonicSoft.Azure.Search.Query.Builder/wiki/SonicSoft.Azure.Search.Query.Builder-v1.0.3)  
 
