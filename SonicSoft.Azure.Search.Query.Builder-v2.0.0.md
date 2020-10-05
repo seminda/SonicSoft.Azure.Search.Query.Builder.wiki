@@ -3,7 +3,70 @@
 dotnet add package SonicSoft.Azure.Search.Query.Builder --version 2.0.0
 ```
 ## Usage with dependency injection
-Available Soon
+#### Step 1
+- Create your azure search index property list by inheriting **IAzureSearchProperties** interface
+- Example
+```c#
+public class AzureSearchProperties : IAzureSearchProperties
+{
+	public const string HotelName = "HotelName";
+	public const string StreetAddress = "StreetAddress";
+	public const string Rooms = "Rooms";
+	public const string RoomType = "Type";
+	public const string RoomBaseRate = "BaseRate";
+
+	public AzureSearchProperties()
+	{
+		SearchPropertyMaps = new List<SearchPropertyMap>()
+		{
+			CreateSearchPropertyMap(HotelName, HotelName, HotelName),
+			CreateSearchPropertyMap(StreetAddress, StreetAddress, $"Address/{StreetAddress}"),
+			CreateSearchPropertyMap(Rooms, Rooms, Rooms, true),
+			CreateSearchPropertyMap(Rooms, RoomType, $"{RoomType}"),
+			CreateSearchPropertyMap(Rooms, RoomBaseRate, $"{RoomBaseRate}"),
+		};
+	}
+
+	public List<SearchPropertyMap> SearchPropertyMaps { get; set; }
+
+	private SearchPropertyMap CreateSearchPropertyMap(string parent, string property, string azureSearchPropertyMap,
+		bool isArray = false)
+	{
+		return new SearchPropertyMap
+		{
+			ParentPropertyName = parent,
+			PropertyName = property,
+			AzureSearchPropertyMap = azureSearchPropertyMap,
+			IsArray = isArray
+		};
+	}
+}
+```
+#### Step 2
+- Dependency Injection
+- Example
+```c#
+public static class QueryBuilderServiceCollection
+    {
+        public static IServiceCollection AddAppConfiguration(this IServiceCollection services,
+            IConfiguration configuration)
+        {
+            services.AddSingleton<IAzureSearchProperties, AzureSearchProperties>();
+            services.AddSingleton(new SearchConfiguration("yyyy-MM-dd", "|"));
+            services.AddSingleton<IPropertyMapper, PropertyMapper>();
+
+            services.AddSingleton<IDataFormat, DateTimeFormat>();
+            services.AddSingleton<IDataFormat, NullDataFormat>();
+            services.AddSingleton<IDataFormat, NumberFormat>();
+            services.AddSingleton<IDataFormat, StringDataFormat>();
+            services.AddSingleton<IQueryBuilder, StandardQueryBuilder>();
+            services.AddSingleton<IQueryBuilder, CollectionQueryBuilder>();
+            services.AddSingleton<ISearchQueryBuilder, SearchQueryBuilder>();
+
+            return services;
+        }
+    }
+```
 
 ## Usage without dependency injection
 
